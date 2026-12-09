@@ -1,178 +1,118 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const splash = document.getElementById('splash');
-    const main = document.getElementById('main-content');
-
-    if (splash) {
-        if (reduceMotion) {
-            // Sem animação: mostra o conteúdo imediatamente
-            splash.parentNode?.removeChild(splash);
-            main?.classList.add('content-visible');
-        } else {
-            splash.addEventListener('animationend', (e) => {
-                if (e.animationName === 'overlayFade') {
-                    splash.parentNode?.removeChild(splash);
-                    main?.classList.add('content-visible');
-                }
-            });
-
-            // Fallback caso o animationend não dispare
-            setTimeout(() => {
-                if (document.body.contains(splash)) {
-                    splash.parentNode.removeChild(splash);
-                    main?.classList.add('content-visible');
-                }
-            }, 900);
-        }
+  /* ── 1. Interactive Hero Specification Dock ──────────────── */
+  const dockData = {
+    erp: {
+      scope: 'Vendas, estoque, financeiro e NF-e',
+      ownership: '100% código-fonte seu',
+      href: 'erp-sob-medida.html',
+      linkLabel: 'Ver ERP sob medida',
+      waText: 'Olá, vim pelo site da UP e gostaria de agendar um diagnóstico gratuito para ERP sob medida.'
+    },
+    software: {
+      scope: 'Sistemas prontos ou sob medida',
+      ownership: '100% seu no sob medida',
+      href: 'desenvolvimento-software.html',
+      linkLabel: 'Ver Desenvolvimento de Software',
+      waText: 'Olá, vim pelo site da UP e gostaria de agendar um diagnóstico gratuito para desenvolvimento de software sob medida.'
+    },
+    ia: {
+      scope: 'Modelos treinados nos seus dados',
+      ownership: 'Métrica definida antes',
+      href: 'ia-personalizada.html',
+      linkLabel: 'Ver IA Personalizada',
+      waText: 'Olá, vim pelo site da UP e gostaria de agendar um diagnóstico gratuito para IA personalizada.'
+    },
+    consultoria: {
+      scope: 'Auditoria técnica e plano de ROI',
+      ownership: 'Relatório + execução',
+      href: 'consultoria-ti.html',
+      linkLabel: 'Ver Consultoria em TI',
+      waText: 'Olá, vim pelo site da UP e gostaria de agendar um diagnóstico gratuito para consultoria em TI.'
     }
+  };
 
-    // Smooth scroll for anchor nav links
-    document.querySelectorAll('.nav-menu a[href^="#"]').forEach(link => {
-        link.addEventListener('click', function (e) {
-            e.preventDefault();
-            document.querySelector(this.getAttribute('href'))
-                ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
+  const dockTabs = document.querySelectorAll('[data-dock-tab]');
+  const elScope = document.querySelector('[data-dock-scope]');
+  const elOwnership = document.querySelector('[data-dock-ownership]');
+  const elDetail = document.querySelector('[data-dock-detail]');
+  const elDetailLabel = document.querySelector('[data-dock-detail-label]');
+  const elCta = document.querySelector('[data-dock-cta]');
+
+  dockTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const key = tab.getAttribute('data-dock-tab');
+      const spec = dockData[key];
+      if (!spec) return;
+
+      dockTabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+      if (elScope) elScope.textContent = spec.scope;
+      if (elOwnership) elOwnership.textContent = spec.ownership;
+      if (elDetail) elDetail.href = spec.href;
+      if (elDetailLabel) elDetailLabel.textContent = spec.linkLabel;
+      if (elCta) {
+        elCta.href = 'https://wa.me/5567992641136?text=' + encodeURIComponent(spec.waText);
+      }
     });
+  });
 
-    // Service card modal
-    const modal       = document.getElementById('service-modal');
-    const modalOverlay = modal?.querySelector('.service-modal-overlay');
-    const modalTitle  = modal?.querySelector('.modal-title');
-    const modalDesc   = modal?.querySelector('.modal-desc');
-    const modalIcon   = modal?.querySelector('.modal-icon');
-    const modalClose  = modal?.querySelector('.modal-close');
-    const modalCta    = modal?.querySelector('.modal-cta');
-    const modalInfo   = modal?.querySelector('.modal-info');
+  /* ── 2. Staggered Gallery Navigation (Mobile Scroll + Desktop Staging) ─ */
+  const track = document.querySelector('[data-gallery-track]');
+  const plates = track ? Array.from(track.querySelectorAll('.gallery-plate')) : [];
+  const prevBtn = document.querySelector('[data-gallery-prev]');
+  const nextBtn = document.querySelector('[data-gallery-next]');
+  const statusEl = document.querySelector('[data-gallery-status]');
+  let activeSlide = 0;
 
-    if (modalCta) modalCta.addEventListener('click', closeModal);
-
-    let lastFocused = null;
-
-    function openModal(card) {
-        if (!modal) return;
-        const title   = card.getAttribute('data-title') || card.querySelector('h3')?.innerText || '';
-        const desc    = card.getAttribute('data-desc')  || card.querySelector('p')?.innerText  || '';
-        const iconEl  = card.querySelector('.servico-icon');
-        const cardBtn = card.querySelector('.card-btn');
-
-        if (modalTitle) modalTitle.textContent = title;
-        if (modalDesc)  modalDesc.textContent  = desc;
-        if (modalIcon && iconEl) modalIcon.innerHTML = iconEl.innerHTML;
-        if (modalInfo && cardBtn) modalInfo.href = cardBtn.href;
-
-        lastFocused = document.activeElement || card;
-
-        if ('inert' in modal) modal.inert = false;
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        requestAnimationFrame(() => modal.classList.add('open'));
-        modalClose?.focus();
+  function updateGalleryStatus(index) {
+    if (!plates.length) return;
+    activeSlide = (index + plates.length) % plates.length;
+    plates.forEach((p, idx) => p.classList.toggle('is-active', idx === activeSlide));
+    if (statusEl) {
+      statusEl.textContent = `${activeSlide + 1} / ${plates.length}`;
     }
-
-    function closeModal() {
-        if (!modal) return;
-        try {
-            if (lastFocused?.focus && document.contains(lastFocused)) {
-                lastFocused.focus();
-            }
-        } catch (_) {}
-
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
-        if ('inert' in modal) modal.inert = true;
-        document.body.style.overflow = '';
-        lastFocused = null;
+    const target = plates[activeSlide];
+    if (track && target && window.innerWidth < 900) {
+      track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: 'smooth' });
     }
+  }
 
-    document.querySelectorAll('.servico-card').forEach(card => {
-        card.addEventListener('click', () => openModal(card));
-        card.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                openModal(card);
-            }
-        });
-        card.querySelector('.card-btn')?.addEventListener('click', (e) => e.stopPropagation());
+  if (plates.length) plates[0].classList.add('is-active');
+  if (prevBtn) prevBtn.addEventListener('click', () => updateGalleryStatus(activeSlide - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => updateGalleryStatus(activeSlide + 1));
+
+  /* ── 3. Solutions Catalog Filter ─────────────────────────── */
+  const filterBtns = document.querySelectorAll('[data-filter]');
+  const solutionsGrid = document.querySelector('[data-solutions-grid]');
+  const solutionCards = document.querySelectorAll('[data-category]');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-filter');
+      filterBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      if (solutionsGrid) solutionsGrid.classList.toggle('is-filtered', cat !== 'all');
+      solutionCards.forEach((card) => {
+        const match = cat === 'all' || card.getAttribute('data-category') === cat;
+        card.hidden = !match;
+      });
     });
+  });
 
-    if (modalOverlay) modalOverlay.addEventListener('click', closeModal);
-    if (modalClose)   modalClose.addEventListener('click', closeModal);
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeModal();
-    });
-
-    // ── Formulário de diagnóstico → WhatsApp (+ e-mail alternativo) ──
-    const WHATSAPP_NUM = '5567992641136';
-    const EMAIL_DESTINO = 'contato@upinovacaotec.com.br';
-
-    function getLead(form) {
-        const get = (n) => (form.querySelector(`[name="${n}"]`)?.value || '').trim();
-        return {
-            nome: get('nome'),
-            empresa: get('empresa'),
-            telefone: get('telefone'),
-            desafio: get('desafio')
-        };
-    }
-
-    function leadMessage(d) {
-        return 'Olá! Vim pelo site da UP e gostaria de agendar um diagnóstico gratuito.\n\n'
-            + `Nome: ${d.nome}\n`
-            + `Empresa: ${d.empresa}\n`
-            + `Telefone: ${d.telefone}\n`
-            + `Principal desafio: ${d.desafio}`;
-    }
-
-    document.querySelectorAll('.form-diagnostico').forEach((form) => {
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            if (!form.checkValidity()) {
-                form.reportValidity();
-                return;
-            }
-            const d = getLead(form);
-            const url = `https://wa.me/${WHATSAPP_NUM}?text=` + encodeURIComponent(leadMessage(d));
-            window.trackEvent?.('form_submit_whatsapp', { empresa: d.empresa });
-            window.open(url, '_blank', 'noopener');
+  /* ── 4. Progressive Scroll Reveals (Restrained Ease-Out) ─── */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealNodes = document.querySelectorAll('[data-reveal]');
+  if (!reduceMotion && 'IntersectionObserver' in window && revealNodes.length) {
+    document.documentElement.classList.add('js-reveal');
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            io.unobserve(entry.target);
+          }
         });
-
-        // Alternativa por e-mail com os mesmos dados preenchidos
-        const mailto = form.querySelector('.form-mailto');
-        if (mailto) {
-            mailto.addEventListener('click', () => {
-                const d = getLead(form);
-                const subject = 'Diagnóstico gratuito — ' + (d.empresa || 'site UP');
-                mailto.href = `mailto:${EMAIL_DESTINO}?subject=${encodeURIComponent(subject)}`
-                    + `&body=${encodeURIComponent(leadMessage(d))}`;
-                window.trackEvent?.('form_submit_email', { empresa: d.empresa });
-            });
-        }
-    });
-
-    // ── Faixa de parceiros: clona os logos para um loop infinito sem falhas ──
-    // Cada metade precisa ser mais larga que a tela; medimos no 'load' (imagens
-    // já com largura) e repetimos o conjunto um número par de vezes (metades
-    // idênticas), garantindo emenda invisível no translateX(-50%).
-    function preencherParceiros() {
-        const track = document.querySelector('.parceiros-track');
-        if (!track || track.dataset.filled) return;
-        const unitHTML = track.innerHTML;
-        const unitWidth = track.scrollWidth || 1;
-        const alvo = Math.max(window.innerWidth, 1920);
-        const unidadesPorMetade = Math.max(2, Math.ceil(alvo / unitWidth));
-        track.innerHTML = unitHTML.repeat(unidadesPorMetade * 2);
-        // Mantém só o primeiro conjunto anunciado a leitores de tela
-        track.querySelectorAll('.parceiros-logo').forEach((img, i) => {
-            if (i >= 4) img.setAttribute('aria-hidden', 'true');
-        });
-        track.dataset.filled = '1';
-    }
-    if (document.querySelector('.parceiros-track')) {
-        // Roda já (imagens em cache têm largura) e de novo no 'load' como
-        // garantia (idempotente via dataset.filled).
-        preencherParceiros();
-        window.addEventListener('load', preencherParceiros);
-    }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+    );
+    revealNodes.forEach((el) => io.observe(el));
+  }
 });
