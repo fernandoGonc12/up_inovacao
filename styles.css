@@ -721,6 +721,11 @@ h1, h2, h3, h4 {
   opacity: 1;
 }
 
+/* Logo que sobra sozinho na última linha fica centralizado */
+.partner-logo:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .editorial-statement {
   text-align: center;
   max-width: 860px;
@@ -1826,7 +1831,11 @@ h1, h2, h3, h4 {
   }
 
   .partners-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .partner-logo:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 
   .partner-logo {
