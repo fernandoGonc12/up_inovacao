@@ -1540,6 +1540,75 @@ h1, h2, h3, h4 {
   max-width: 64ch;
 }
 
+.founder-card__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--brand-cobalt);
+  text-underline-offset: 3px;
+}
+
+/* ── Cases (prova social) ────────────────────────────────── */
+.cases-band {
+  padding: 72px 0 80px;
+  background: var(--bg-surface-tinted);
+  border-top: 1px solid var(--brand-cobalt-border);
+}
+
+.case-list {
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+  margin-top: 32px;
+}
+
+.case-row {
+  display: grid;
+  gap: 10px 40px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.case-row__metric {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--brand-cobalt);
+  font-variant-numeric: tabular-nums;
+}
+
+.case-row__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+.case-row blockquote p {
+  font-size: 1rem;
+  color: var(--ink-secondary);
+  max-width: 62ch;
+}
+
+.case-row__client {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 900px) {
+  .case-row {
+    grid-template-columns: 260px 1fr;
+    align-items: baseline;
+  }
+}
+
 /* ── Contact Channels (Contato) ──────────────────────────── */
 .contact-grid {
   display: grid;

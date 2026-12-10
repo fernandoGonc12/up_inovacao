@@ -37,7 +37,6 @@ Site institucional e de captação qualificada da **UP Inovação Tecnológica**
 - **Implementação atual:** site estático em HTML, CSS e JavaScript vanilla publicado no GitHub Pages (`CNAME`: `www.upinovacaotec.com.br`). Cabeçalho e rodapé são injetados via `fetch` em `scripts/components.js` a partir de `partials/header.html` e `partials/footer.html` (requer servidor HTTP local para visualização completa).
 - **Conformidade e medição:** páginas legais de Política de Privacidade (LGPD — Lei nº 13.709/2018) em `privacidade.html` e Termos de Uso em `termos.html`. Estrutura de GA4 pronta em `scripts/components.js` com `GA_ID` vazio (desativado).
 - **Decisões em aberto (não assumir nem inventar):**
-  - **Assistência de TI Remota:** excluída do foco prioritário pelo usuário, mas `assistencia-ti-remota.html` e o card correspondente em `index.html` ainda existem no código — definir se a página será removida/deslistada ou mantida como legado.
   - **Formulário de diagnóstico:** comentado temporariamente em `index.html` e `contato.html` (roteamento atual direto para WhatsApp e e-mail) — não decidido se será reativado ou mantido estático/WhatsApp-first.
   - **Seção de conteúdo (`/conteudo/`):** página de aviso "Em breve" com 4 temas planejados, sem artigos publicados nem prazo definido.
 

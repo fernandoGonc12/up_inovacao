@@ -1,16 +1,4 @@
 (function () {
-  var base = document.documentElement.getAttribute('data-base') || '';
-
-  function rewriteRelativeUrls(container, prefix) {
-    if (!prefix) return;
-    container.querySelectorAll('a[href], img[src]').forEach(function (el) {
-      var attr = el.hasAttribute('href') ? 'href' : 'src';
-      var val = el.getAttribute(attr);
-      if (!val || /^(https?:|mailto:|tel:|#|\/)/.test(val)) return;
-      el.setAttribute(attr, prefix + val);
-    });
-  }
-
   function initHeaderBehavior() {
     var header = document.querySelector('[data-header]');
     if (!header) return;
@@ -45,25 +33,8 @@
     });
   }
 
-  async function inject(id, path, onDone) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    try {
-      var res = await fetch(base + path);
-      if (!res.ok) return;
-      var tpl = document.createElement('template');
-      tpl.innerHTML = await res.text();
-      rewriteRelativeUrls(tpl.content, base);
-      el.replaceWith(tpl.content);
-      if (onDone) onDone();
-    } catch (_) {}
-  }
-
-  inject('site-header', 'partials/header.html', initHeaderBehavior);
-  inject('site-footer', 'partials/footer.html');
-
-  // If header is already inline (e.g. fallback), wire it immediately
-  if (document.querySelector('[data-header]')) initHeaderBehavior();
+  // Header e footer já vêm no HTML de cada página (scripts/sync-partials.mjs).
+  initHeaderBehavior();
 
   /* ── Analytics (GA4) ──────────────────────────────────────── */
   var GA_ID = '';
