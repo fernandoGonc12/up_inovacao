@@ -495,6 +495,10 @@ h1, h2, h3, h4 {
   margin-bottom: 16px;
 }
 
+.hero__line {
+  display: block;
+}
+
 .hero__lead {
   font-size: clamp(1rem, 3.8vw, 1.1875rem);
   line-height: 1.6;
@@ -536,6 +540,7 @@ h1, h2, h3, h4 {
 }
 
 .hero-dock__tabs {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   background: rgba(7, 19, 43, 0.84);
@@ -1164,12 +1169,22 @@ h1, h2, h3, h4 {
 }
 
 .process-row {
+  position: relative;
   display: grid;
   grid-template-columns: 44px 1fr;
   gap: 6px 16px;
   padding: 24px 0;
-  border-bottom: 1px solid var(--line-subtle);
   align-items: baseline;
+}
+
+/* Régua inferior como pseudo-elemento para poder ser "desenhada" no reveal */
+.process-row::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: var(--line-subtle);
+  transform-origin: left center;
 }
 
 .process-row__num {
@@ -2097,10 +2112,173 @@ h1, h2, h3, h4 {
   transform: translateY(0);
 }
 
+/* ── Motion: primeiro a régua, depois o tipo ─────────────────
+   Linhas finas são traçadas e o texto sobe da própria linha de base.
+   A entrada do hero é só CSS e termina no estado padrão (sem JS). */
+
+/* Texto sobe de uma máscara fixa na base da linha: o clip acompanha a translação */
+@keyframes type-set {
+  from {
+    transform: translateY(140%);
+    clip-path: inset(-20% -6% 120% -6%);
+  }
+  to {
+    transform: none;
+    clip-path: inset(-20% -6% -20% -6%);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* O dock entra pela borda inferior do hero (overflow: hidden) e assenta no encaixe */
+@keyframes dock-seat {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.hero__line {
+  animation: type-set 0.78s var(--ease-out) backwards;
+}
+
+.hero__line + .hero__line {
+  animation-delay: 0.09s;
+}
+
+.hero__lead {
+  animation: rise-in 0.7s var(--ease-out) 0.28s backwards;
+}
+
+.hero__meta-inline {
+  animation: rise-in 0.7s var(--ease-out) 0.38s backwards;
+}
+
+.hero-dock {
+  animation: dock-seat 0.8s var(--ease-out) 0.24s backwards;
+}
+
+/* Indicador único que desliza entre as abas (JS posiciona; sem JS fica a borda da aba) */
+.hero-dock__indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: #60A5FA;
+  pointer-events: none;
+}
+
+.hero-dock.has-indicator .hero-dock__indicator {
+  transition: transform 0.34s var(--ease-out), width 0.34s var(--ease-out);
+}
+
+.hero-dock.has-indicator .dock-tab[aria-selected="true"] {
+  border-bottom-color: transparent;
+}
+
+/* Eixo editorial: retícula alinha e as réguas são traçadas a partir dela */
+.editorial-axis__line {
+  transition: transform 0.9s var(--ease-out) 0.18s;
+}
+
+.editorial-axis__line:first-child {
+  transform-origin: right center;
+}
+
+.editorial-axis__line:last-child {
+  transform-origin: left center;
+}
+
+.editorial-axis svg {
+  transition: transform 0.6s var(--ease-out), opacity 0.6s var(--ease-out);
+}
+
+.js-reveal [data-draw]:not(.is-revealed) .editorial-axis__line {
+  transform: scaleX(0);
+}
+
+.js-reveal .editorial-axis[data-draw]:not(.is-revealed) svg {
+  opacity: 0;
+  transform: scale(0.6) rotate(-45deg);
+}
+
+/* Processo: cada régua é traçada e a etapa assenta sobre ela, em sequência */
+.process-row::after {
+  transition: transform 0.8s var(--ease-out) var(--row-delay, 0ms);
+}
+
+.process-row > * {
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+  transition-delay: calc(var(--row-delay, 0ms) + 120ms);
+}
+
+.process-row:nth-child(2) { --row-delay: 70ms; }
+.process-row:nth-child(3) { --row-delay: 140ms; }
+.process-row:nth-child(4) { --row-delay: 210ms; }
+.process-row:nth-child(5) { --row-delay: 280ms; }
+
+.js-reveal [data-draw]:not(.is-revealed) .process-row::after {
+  transform: scaleX(0);
+}
+
+.js-reveal [data-draw]:not(.is-revealed) .process-row > * {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* FAQ: a resposta desce para o lugar ao abrir */
+@keyframes answer-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.faq-item[open] .faq-answer {
+  animation: answer-drop 0.32s var(--ease-out);
+}
+
+/* A altura acompanha a resposta (Chromium); sem suporte, o details abre instantâneo */
+@supports (interpolate-size: allow-keywords) {
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 0.2s var(--ease-out), content-visibility 0.2s allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    block-size: auto;
+    transition-duration: 0.32s;
+  }
+}
+
 /* ── Reduced Motion ──────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  /* Entrada do hero: conteúdo aparece direto, sem atraso nem deslocamento */
+  .hero__line,
+  .hero__lead,
+  .hero__meta-inline,
+  .hero-dock,
+  .faq-item[open] .faq-answer {
+    animation: none !important;
+  }
+
+  /* ::details-content não é coberto pelo seletor universal abaixo */
+  .faq-item::details-content {
+    transition: none !important;
   }
 
   *,

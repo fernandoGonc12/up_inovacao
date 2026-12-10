@@ -255,6 +255,8 @@ All borders are uniform `1px` strokes around the full perimeter or clean full-wi
 
 Every component is tactile, restrained, and directly serviceable without modal detours—using fast ease-out transitions (`cubic-bezier(0.16, 1, 0.3, 1)`, `0.2s`–`0.28s`) and a universal `2px solid #1D5BFF` keyboard `:focus-visible` ring with `3px` offset.
 
+**Motion vocabulary — "rule first, then set the type":** hairlines are drawn (`scaleX` from their origin) and text rises from its own baseline through a fixed mask (`type-set`: `translateY` + `clip-path` interpolated together so the mask edge holds still). The home hero is the single authored entrance (~1s, CSS-only, ends at the default state); everything else is a routine state change (`0.2s`–`0.36s`) or a capped list stagger (`≤280ms`). Exits are faster than entrances. Every effect has an explicit `prefers-reduced-motion` path (static, or opacity-only); note the universal reduced-motion rule does not reach `::details-content`, which needs its own override.
+
 ### Buttons
 Crisp capsule actions (`46px` minimum touch target, `12px 22px` padding, `0.9375rem` `Manrope` semibold) engineered for immediate legibility across both dark and light registers.
 - **Shape:** Full capsule (`999px` radius) with optional `18px` inline SVG icon (`9px` gap).
