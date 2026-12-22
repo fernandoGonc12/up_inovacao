@@ -18,6 +18,7 @@ Site institucional e de captação qualificada da **UP Inovação Tecnológica**
 
 ## Positioning
 
+- **Três frentes, uma só UP:** UP Software (empresas, ONGs e institutos: ERP, sistemas web, integrações, projetos sociais, consultoria), UP Agro (consultorias pecuárias e produtores: Fehu e sistemas para o campo) e UP IA (assistentes no WhatsApp, automações e modelos treinados). Mesmo processo e mesmas garantias em todas; a cor só identifica a frente (ver `DESIGN.md`, Frentes da UP).
 - **Dois caminhos para o processo real:** a UP tem plataformas próprias já prontas, multiempresa (cada cliente com seus dados separados) — ex.: Fehu, gestão e rastreabilidade pecuária com brincos SISBOV (repo `conmais`; nome oficial, página `fehu.html`) — e também desenvolve do zero quando nada pronto atende. O diagnóstico indica o caminho mais simples que resolve. Em vez de forçar a empresa a se adaptar a um ERP genérico ou SaaS com mensalidade eterna.
 - **100% de propriedade do cliente (projetos sob medida):** código-fonte completo e documentado entregue ao final do projeto, sem taxa de licença recorrente e sem lock-in de fornecedor.
 - **Previsibilidade contratual e entregas visíveis:** escopo e preço fechados antes da primeira linha de código, desenvolvimento em sprints quinzenais com demonstrações reais, prazo definido no escopo (o site não publica estimativas de semanas) e pagamentos atrelados às entregas.
