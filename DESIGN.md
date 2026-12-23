@@ -187,6 +187,18 @@ A disciplined architectural palette built on deep midnight navy and sunlit miner
 
 **The Two-Register Contrast Rule.** Pages open and close on dark Architectural Midnight Navy (`#07132B`) with solid-white primary CTAs, while all analytical reading and catalog sections live on alternating Mineral Paper (`#F5F6F8`) and Elevated Plate White (`#FFFFFF`) bands. UP Cobalt (`#1D5BFF`) acts as a precise architectural pointer rather than a full-section background flood.
 
+### Frentes da UP
+A UP se apresenta em três frentes. A cor identifica a frente e mais nada: o navy, o papel mineral, as fontes e o desenho do logo continuam os mesmos.
+- **UP Software** (`#1D5BFF`, = UP Cobalt; soft `#E8F0FF`; sobre navy `#60A5FA`): empresas, ONGs e institutos. ERP, sistemas web, integrações, projetos sociais e consultoria.
+- **UP Agro** (`#4D7C0F`, verde-pasto; soft `#EEF5E3`; sobre navy `#A3D977`): consultorias pecuárias e produtores. Fehu e sistemas para o campo.
+- **UP IA** (`#7C3AED`; soft `#F1EBFE`; sobre navy `#B9A3FB`): assistentes no WhatsApp, automações e modelos treinados nos dados do cliente.
+
+Uso: `data-front="software|agro|ia"` em um elemento expõe `--front`, `--front-soft` e `--front-on-dark` (ver `styles.css`). A cor aparece em nome da frente, etiqueta (`.front-tag`), marcadores, filtro ativo e indicador do dock — nunca como fundo de seção inteira.
+
+**Logo por frente.** `images/up-logo-software.png`, `images/up-logo-agro.png` e `images/up-logo-ia.png` são o símbolo oficial (`images/up-logo2.png`) com desenho e proporções idênticos: só a cor muda, e muda no símbolo inteiro. Software mantém o azul original do logo (`#007BFF`); Agro e IA usam a cor da frente. Nunca redesenhar nem recolorir só uma parte. O cabeçalho e o rodapé seguem com o logo original.
+
+**The Front Color Rule.** O verde da UP Agro (`#4D7C0F`) é deliberadamente diferente do verde do WhatsApp (`#15803D`), que continua exclusivo das ações de WhatsApp. Toda cor de frente vem sempre acompanhada do nome da frente, para não depender só da cor.
+
 ## Typography
 
 **Display Font:** `Bricolage Grotesque` (self-hosted WOFF2 variable font, weights `500`–`800`, fallback `system-ui, -apple-system, sans-serif`)

@@ -61,6 +61,17 @@
   --brand-whatsapp: #15803D;
   --brand-whatsapp-hover: #116831;
 
+  /* Frentes da UP — a cor identifica a frente; o resto do sistema não muda */
+  --front-software: #1D5BFF;      /* = UP Cobalt */
+  --front-software-soft: #E8F0FF;
+  --front-software-on-dark: #60A5FA;
+  --front-agro: #4D7C0F;          /* verde-pasto, distinto do verde do WhatsApp */
+  --front-agro-soft: #EEF5E3;
+  --front-agro-on-dark: #A3D977;
+  --front-ia: #7C3AED;
+  --front-ia-soft: #F1EBFE;
+  --front-ia-on-dark: #B9A3FB;
+
   /* Structural Lines & Elevation */
   --line-subtle: #DFE5EF;
   --line-strong: #C5D0E2;
@@ -542,7 +553,7 @@ h1, h2, h3, h4 {
 .hero-dock__tabs {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   background: rgba(7, 19, 43, 0.84);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -2297,4 +2308,166 @@ h1, h2, h3, h4 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+/* ── Frentes da UP (Software · Agro · IA) ─────────────────────────
+   Cada elemento com data-front recebe --front / --front-soft / --front-on-dark.
+   A cor só marca a frente (nome, etiqueta, indicador); fundos continuam navy e papel. */
+[data-front="software"] { --front: var(--front-software); --front-soft: var(--front-software-soft); --front-on-dark: var(--front-software-on-dark); }
+[data-front="agro"] { --front: var(--front-agro); --front-soft: var(--front-agro-soft); --front-on-dark: var(--front-agro-on-dark); }
+[data-front="ia"] { --front: var(--front-ia); --front-soft: var(--front-ia-soft); --front-on-dark: var(--front-ia-on-dark); }
+
+.hero-dock[data-front] .hero-dock__indicator { background: var(--front-on-dark); }
+.dock-tab[aria-selected="true"][data-front] { border-bottom-color: var(--front-on-dark); }
+
+.fronts-band {
+  padding: 72px 0 84px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--line-subtle);
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.fronts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.front-plate {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--bg-page);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: transform 0.28s var(--ease-out), border-color 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out);
+}
+
+.front-plate:hover {
+  transform: translateY(-3px);
+  border-color: var(--front);
+  box-shadow: var(--shadow-card);
+}
+
+.front-plate__name {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.front-plate__name span { color: var(--front); }
+
+/* Logo oficial da UP na cor da frente (mesmo desenho; só a cor muda) */
+.front-logo { flex: none; width: auto; height: 1.5em; }
+.front-plate__name .front-logo { height: 56px; }
+
+.front-plate__who {
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+}
+
+.front-plate__list {
+  list-style: none;
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line-subtle);
+  display: grid;
+  gap: 10px;
+}
+
+.front-plate__list li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+}
+
+.front-plate__list li::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--front);
+  transform: translateY(-2px);
+}
+
+.front-plate__link {
+  margin-top: auto;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--front);
+  text-decoration: none;
+}
+
+.front-plate__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.front-tag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--front-soft);
+  color: var(--front);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.solution-plate[data-front] .solution-plate__tags { color: var(--front); }
+.solution-plate[data-front] .solution-plate__tags span::before { background: var(--front); }
+.solution-plate[data-front]:hover { border-color: var(--front); }
+
+.filter-pill[data-front][aria-pressed="true"] { background: var(--front); }
+
+.partners-fronts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  width: 100%;
+  max-width: 980px;
+}
+
+.partners-front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.partners-front .partners-grid { width: 100%; }
+
+.front-label {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 6px;
+  line-height: 1;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--front);
+}
+
+@media (min-width: 640px) {
+  .partners-front .partners-grid { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+}
+
+@media (min-width: 900px) {
+  .fronts-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .partners-fronts { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .front-plate, .front-plate:hover { transition: none; transform: none; }
 }

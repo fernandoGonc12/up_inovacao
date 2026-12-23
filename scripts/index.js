@@ -18,33 +18,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ── 1. Interactive Hero Specification Dock ──────────────── */
   const dockData = {
-    erp: {
-      scope: 'Vendas, estoque, financeiro e NF-e',
+    software: {
+      scope: 'ERP, sistemas web e integrações',
       ownership: '100% código-fonte seu',
       href: 'erp-sob-medida.html',
       linkLabel: 'Ver ERP sob medida',
-      waText: 'Olá, vim pelo site da UP e gostaria de agendar um diagnóstico gratuito para ERP sob medida.'
+      waText: 'Olá, vim pelo site da UP e gostaria de agendar um diagnóstico gratuito com a UP Software.'
     },
-    software: {
-      scope: 'Sistemas prontos ou sob medida',
-      ownership: '100% seu no sob medida',
-      href: 'desenvolvimento-software.html',
-      linkLabel: 'Ver Desenvolvimento de Software',
-      waText: 'Olá, vim pelo site da UP e gostaria de agendar um diagnóstico gratuito para desenvolvimento de software sob medida.'
+    agro: {
+      scope: 'Rastreabilidade e gestão pecuária',
+      ownership: 'Plataforma pronta: Fehu',
+      href: 'fehu.html',
+      linkLabel: 'Conhecer o Fehu',
+      waText: 'Olá, vim pelo site da UP e gostaria de agendar uma demonstração da UP Agro (Fehu).'
     },
     ia: {
-      scope: 'Modelos treinados nos seus dados',
+      scope: 'Assistentes no WhatsApp e automações',
       ownership: 'Métrica definida antes',
       href: 'ia-personalizada.html',
-      linkLabel: 'Ver IA Personalizada',
-      waText: 'Olá, vim pelo site da UP e gostaria de agendar um diagnóstico gratuito para IA personalizada.'
-    },
-    consultoria: {
-      scope: 'Auditoria técnica e plano de ROI',
-      ownership: 'Relatório + execução',
-      href: 'consultoria-ti.html',
-      linkLabel: 'Ver Consultoria em TI',
-      waText: 'Olá, vim pelo site da UP e gostaria de agendar um diagnóstico gratuito para consultoria em TI.'
+      linkLabel: 'Ver a UP IA',
+      waText: 'Olá, vim pelo site da UP e gostaria de agendar um diagnóstico gratuito com a UP IA.'
     }
   };
 
@@ -80,6 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       dockTabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
       placeIndicator();
+      if (dock) dock.setAttribute('data-front', key);
       if (elScope) elScope.textContent = spec.scope;
       if (elOwnership) elOwnership.textContent = spec.ownership;
       if (elDetail) elDetail.href = spec.href;
@@ -122,6 +116,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const filterBtns = document.querySelectorAll('[data-filter]');
   const solutionsGrid = document.querySelector('[data-solutions-grid]');
   const solutionCards = document.querySelectorAll('[data-category]');
+
+  // Links "Ver soluções da UP …" nas placas de frente aplicam o filtro correspondente.
+  document.querySelectorAll('[data-front-filter]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const btn = document.querySelector('[data-filter="' + link.getAttribute('data-front-filter') + '"]');
+      if (btn) btn.click();
+    });
+  });
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
