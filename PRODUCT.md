@@ -46,7 +46,7 @@ Site institucional e de captação qualificada da **UP Inovação Tecnológica**
 - **Empresa:** UP Inovação Tecnológica — CNPJ `56.899.284/0001-54`, sede em Campo Grande/MS.
 - **Liderança técnica:** Fernando Gonçalves (Fundador & Consultor Técnico), com mais de 5 anos de experiência prática em desenvolvimento de sistemas, consultoria de TI e automação de processos.
 - **Voz:** direta, honesta e prática; evita jargão genérico e promessas vagas de "transformação digital", priorizando resultado verificável e transparência.
-- **Ativos oficiais no repositório:** `brand/logo.png`, `images/up-logo.png`, `images/up-logo2.png`.
+- **Ativos oficiais no repositório:** `brand/logo.png`, `images/up-logo.png`, `images/up-logo2.png`; versões por frente em `images/up-logo-software.png`, `images/up-logo-agro.png` e `images/up-logo-ia.png`.
 
 ## Evidence on Hand
 

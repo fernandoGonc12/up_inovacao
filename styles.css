@@ -2356,10 +2356,17 @@ h1, h2, h3, h4 {
   font-size: 1.6rem;
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.1;
+  line-height: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
 }
 
 .front-plate__name span { color: var(--front); }
+
+/* Logo oficial da UP na cor da frente (mesmo desenho; só a cor muda) */
+.front-logo { flex: none; width: auto; height: 1.5em; }
+.front-plate__name .front-logo { height: 56px; }
 
 .front-plate__who {
   font-size: 0.9375rem;
@@ -2427,7 +2434,7 @@ h1, h2, h3, h4 {
 
 .partners-fronts {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   width: 100%;
   max-width: 980px;
@@ -2440,17 +2447,25 @@ h1, h2, h3, h4 {
   gap: 8px;
 }
 
-.partners-front .partners-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.partners-front .partners-grid { width: 100%; }
 
 .front-label {
-  font-size: 0.8125rem;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 6px;
+  line-height: 1;
+  font-size: 0.9375rem;
   font-weight: 700;
   color: var(--front);
 }
 
+@media (min-width: 640px) {
+  .partners-front .partners-grid { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+}
+
 @media (min-width: 900px) {
   .fronts-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .partners-fronts { grid-template-columns: 3fr 2fr; gap: 40px; }
+  .partners-fronts { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
